@@ -4,7 +4,7 @@ class Solution {
         int L = 1;
         int R = piles[piles.length - 1];
         int RES = R;
-        if(h == piles.length) return RES;
+        // if(h == RES) return h;
 
         while(L <= R){
             int K = L + (R - L) / 2;
@@ -18,9 +18,9 @@ class Solution {
             if(T <= h){
                 RES = K;
                 R = K - 1;
-            } else
-                L = K + 1;
+            } else L = K + 1;
         }
+
         return RES;
     }
 }
