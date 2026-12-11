@@ -1,16 +1,22 @@
-public class Solution {
+class Solution {
     public int longestConsecutive(int[] nums) {
-        Map<Integer, Integer> mp = new HashMap<>();
-        int res = 0;
+        Set<Integer> seen = new HashSet<>();
+        for(int num: nums){
+            seen.add(num);
+        }
 
-        for (int num : nums) {
-            if (!mp.containsKey(num)) {
-                mp.put(num, mp.getOrDefault(num - 1, 0) + mp.getOrDefault(num + 1, 0) + 1);
-                mp.put(num - mp.getOrDefault(num - 1, 0), mp.get(num));
-                mp.put(num + mp.getOrDefault(num + 1, 0), mp.get(num));
-                res = Math.max(res, mp.get(num));
+        int longest = 0;
+
+        for(int num: seen){
+            if(!seen.contains(num - 1)){
+                int length = 1;
+                while(seen.contains(num + length)){
+                    length++;
+                }
+                longest = Math.max(longest, length);
             }
         }
-        return res;
+
+        return longest;
     }
 }
