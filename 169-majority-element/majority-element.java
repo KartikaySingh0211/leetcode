@@ -1,6 +1,13 @@
 class Solution {
     public int majorityElement(int[] nums) {
-        Arrays.sort(nums);
-        return nums[nums.length / 2];
+        int res = 0, count = 0;
+
+        for(int num: nums){
+            if(count == 0) res = num;
+            if(res == num) count++;
+            else count--;
+        }
+
+        return res;
     }
 }
