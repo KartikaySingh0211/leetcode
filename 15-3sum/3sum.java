@@ -4,8 +4,8 @@ class Solution {
         List<List<Integer>> res = new ArrayList<>();
 
         for(int i = 0; i < nums.length; i++){
-            if(nums[i] > 0) break;
-            if(i > 0 && (nums[i] == nums[i - 1])) continue;
+            if(nums[i] > 0) break; // positive number won't give sum 0, as sorted array
+            if(i > 0 && nums[i] == nums[i - 1]) continue; // repeated numbers skipped
 
             int l = i + 1, r = nums.length - 1;
 
@@ -17,7 +17,7 @@ class Solution {
                     res.add(Arrays.asList(nums[i], nums[l], nums[r]));
                     l++;
                     r--;
-                    while(l < r && (nums[l] == nums[l - 1])) l++;
+                    while(l < r && nums[l] == nums[l - 1]) l++;
                 }
             }
         }
